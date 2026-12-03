@@ -6,6 +6,30 @@
 
 window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>';
 
+/* ----------------------------------------------------------
+   Microsoft Clarity (mapa de calor e gravações).
+   Cole o ID do projeto (Clarity → Settings → Setup) em CLARITY_ID.
+   Vazio = Clarity desligado. Não roda ao abrir o arquivo localmente.
+   Para separar participantes, use links com ?p=P1, ?p=P2...: o código
+   fica salvo na aba e é enviado ao Clarity como a tag "participante".
+   ---------------------------------------------------------- */
+(function () {
+  const CLARITY_ID = "";
+  if (!CLARITY_ID || location.protocol === "file:") return;
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", CLARITY_ID);
+
+  let participante = new URLSearchParams(location.search).get("p");
+  try {
+    if (participante) sessionStorage.setItem("participante", participante);
+    else participante = sessionStorage.getItem("participante");
+  } catch (e) { /* armazenamento indisponível: segue sem guardar */ }
+  if (participante) window.clarity("set", "participante", participante.slice(0, 20));
+})();
+
 (function () {
   const NAV = [
     ["empresa", "empresa.html", "Empresa"],
@@ -28,7 +52,7 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
       <ul class="nav-list" id="nav-list">
         ${NAV.map(([id, href, label]) =>
           `<li><a class="nav-link" href="${href}"${id === section ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}
-        <li class="nav-cta"><a class="btn btn--accent" href="contato.html"${section === "contato" ? ' aria-current="page"' : ""}>Fazer orçamento <span class="arrow">↗</span></a></li>
+        <li class="nav-cta"><a class="btn btn--accent" href="contato.html"${section === "contato" ? ' aria-current="page"' : ""}>Envie seu projeto <span class="arrow">↗</span></a></li>
       </ul>
     </div>`;
 
@@ -143,6 +167,12 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
       const msg = document.getElementById("mensagem");
       if (pedido.uso === "Garras pneumáticas") assunto.value = "Garras industriais";
       if (!msg.value) msg.value = `Gostaria de uma consulta sobre: ${pedido.nome}.\n\n`;
+    }
+    // Vindo de "Envie seu projeto": assunto e mensagem prontos para anexar o desenho
+    if (new URLSearchParams(location.search).get("projeto")) {
+      document.getElementById("assunto").value = "Peças sob projeto";
+      const msg = document.getElementById("mensagem");
+      if (!msg.value) msg.value = "Gostaria de um orçamento para fabricar a peça do projeto em anexo.\n\nQuantidade:\nMaterial (se souber):\n";
     }
     const file = document.getElementById("arquivo");
     const fileName = document.getElementById("arquivo-nome");

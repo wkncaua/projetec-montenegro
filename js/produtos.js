@@ -11,11 +11,12 @@
 (function () {
   const foto = (...nomes) => nomes.map((n) => `assets/produtos/${n}.jpeg`);
 
-  const garra = (n) => ({
-    id: `garra-${n}`,
-    nome: `Garra pneumática — Modelo ${n}`,
+  // Uma única garra (os modelos eram iguais): três fotos
+  const garra = {
+    id: "garra-pneumatica",
+    nome: "Garra pneumática",
     uso: "Garras pneumáticas",
-    imagens: foto(`garra-pneumatica-${n}`),
+    imagens: foto("garra-pneumatica-1", "garra-pneumatica-2", "garra-pneumatica-3"),
     resumo: "Dispositivo pneumático com aplicação em diversos processos de automação.",
     descricao: [
       "Dispositivo pneumático com aplicação em diversos processos de automação. Pode ser modificado conforme o formato das peças a serem fixadas.",
@@ -25,7 +26,7 @@
       "Fixação rápida em robôs de asperação de bordas em injetoras de solados",
       "Processo de injeção direta de solados"
     ]
-  });
+  };
 
   const vantagensComuns = [
     "Quadro de comando metálico",
@@ -106,9 +107,7 @@
         "Sistema de giro das castanhas acionado por motor hidráulico com seleção automática de velocidade"
       ]
     },
-    garra(1),
-    garra(2),
-    garra(3),
+    garra,
     {
       id: "engrenagem-nylon",
       nome: "Engrenagem de nylon com anel metálico",

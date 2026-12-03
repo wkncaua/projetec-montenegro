@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos — Projetec Montenegro Ltda.</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="produtos">
+  <header id="site-header"></header>
+
+  <main id="conteudo">
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow">Produtos</div>
+        <h1>Catálogo digital</h1>
+        <p class="lead" style="color:var(--cinza-texto);font-size:1.1rem;max-width:64ch">Conheça os equipamentos da Projetec Montenegro. Use a busca ou filtre por uso.</p>
+
+        <div class="toolbar" role="search">
+          <div>
+            <label class="form-label" for="busca">Buscar</label>
+            <input class="field-input" id="busca" type="search" placeholder="Buscar produto…" autocomplete="off">
+          </div>
+          <div>
+            <label class="form-label" for="filtro-uso">Filtrar</label>
+            <select class="field-select" id="filtro-uso"><option value="">Todos os usos</option></select>
+          </div>
+        </div>
+        <div class="result-count">
+          <span id="contador" aria-live="polite"></span>
+          <button class="link-btn" type="button" data-limpar>Limpar filtros</button>
+        </div>
+
+        <div class="grid-produtos" id="grid-produtos"></div>
+        <div class="empty" id="vazio" hidden>
+          <h3>Nenhum produto encontrado</h3>
+          <p>Tente outro termo ou limpe os filtros.</p>
+          <button class="btn btn--outline" type="button" data-limpar>Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/produtos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

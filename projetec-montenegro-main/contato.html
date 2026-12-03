@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato e orçamento — Projetec Montenegro Ltda.</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contato">
+  <header id="site-header"></header>
+
+  <main id="conteudo">
+    <section class="section">
+      <div class="container two-col">
+        <div>
+          <div class="eyebrow">Fale com a Projetec</div>
+          <h1>Vamos conversar sobre o seu projeto</h1>
+          <p style="color:var(--cinza-texto);font-size:1.1rem">Conte sua necessidade ou envie o seu projeto: fabricamos peças a partir de qualquer desenho ou especificação e atendemos todo o Brasil. Se preferir, ligue para <a href="tel:+555135936812">(51) 3593-6812</a>.</p>
+          <div class="stripes" style="margin-top:32px;max-width:240px"></div>
+        </div>
+
+        <form class="form-card" id="form-contato">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="nome">Seu nome</label>
+              <input class="field-input" id="nome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="empresa">Empresa</label>
+              <input class="field-input" id="empresa" name="empresa" type="text" autocomplete="organization">
+            </div>
+            <div class="form-field">
+              <label for="email">E-mail de contato</label>
+              <input class="field-input" id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="assunto">O que você procura?</label>
+              <select class="field-select" id="assunto" name="assunto">
+                <option>Máquinas e equipamentos</option>
+                <option>Garras industriais</option>
+                <option>Peças sob projeto</option>
+                <option>Informações técnicas</option>
+                <option>Outros assuntos</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="mensagem">Conte um pouco sobre sua necessidade</label>
+              <textarea class="field-textarea" id="mensagem" name="mensagem"></textarea>
+            </div>
+            <div class="form-field full">
+              <span class="form-label">Anexo (opcional)</span>
+              <div class="file-row">
+                <label class="btn btn--outline" for="arquivo" style="margin:0">Anexe seu arquivo 📎</label>
+                <input type="file" id="arquivo" name="arquivo">
+                <span class="file-name" id="arquivo-nome">Nenhum arquivo selecionado</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--accent" type="submit">Propor orçamento <span class="arrow">↗</span></button>
+          </div>
+          <p class="note">Protótipo: este formulário é apenas visual e não envia dados nem arquivos.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/produtos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

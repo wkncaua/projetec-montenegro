@@ -32,3 +32,9 @@ Abra o arquivo `index.html` no navegador, ou use a extensão Live Server do VS C
 - **Fotos de produto:** coloque o arquivo `.jpeg` em `assets/produtos/` e informe o nome no campo `imagens`.
 - **FAQ:** cada pergunta é um bloco `<details>` em `faq.html`. Respostas ainda não confirmadas levam `data-provisorio` e o selo "a confirmar"; ao confirmar, remova os dois.
 - **Contatos e CNPJ:** substitua os campos `[a definir]` em `js/main.js`.
+
+## Teste de mapa de calor (Microsoft Clarity)
+
+1. Crie um projeto gratuito em https://clarity.microsoft.com e copie o ID do projeto.
+2. Cole o ID em `CLARITY_ID`, no topo de `js/main.js`.
+3. Publique o site (GitHub Pages) e envie a cada participante um link com `?p=P1`, `?p=P2`... para filtrar as sessões por pessoa.
