@@ -9,8 +9,7 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
 (function () {
   const NAV = [
     ["empresa", "empresa.html", "Empresa"],
-    ["produtos", "produtos.html", "Produtos"],
-    ["garras", "garras.html", "Garras"]
+    ["produtos", "produtos.html", "Produtos"]
   ];
   const page = document.body.dataset.page || "";
   // O detalhe de produto pertence à seção Produtos
@@ -38,7 +37,7 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
       <div>
         <a class="footer-logo" href="index.html"><img src="assets/logo.png" alt="Projetec Montenegro Ltda."></a>
         <p><strong>Projetec Montenegro Ltda.</strong></p>
-        <p>Fabricação de máquinas e equipamentos para uso industrial. <span class="placeholder-data">[Descrição institucional a definir]</span></p>
+        <p>Fabricação de máquinas e equipamentos para uso industrial.</p>
       </div>
       <div>
         <h4>Navegação</h4>
@@ -46,30 +45,26 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
           <li><a href="index.html">Home</a></li>
           <li><a href="empresa.html">Empresa</a></li>
           <li><a href="produtos.html">Produtos</a></li>
-          <li><a href="garras.html">Garras</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </div>
       <div>
         <h4>Contatos</h4>
-        <ul class="placeholder-data">
-          <li>Telefone: [a definir]</li>
-          <li>WhatsApp: [a definir]</li>
-          <li>E-mail: [a definir]</li>
+        <ul>
+          <li>Telefone: <a href="tel:+555135936812">(51) 3593-6812</a></li>
         </ul>
       </div>
       <div>
         <h4>Localização</h4>
-        <ul class="placeholder-data">
-          <li>Endereço: [a definir]</li>
-          <li>Cidade / Estado: [a definir]</li>
-          <li>CEP: [a definir]</li>
+        <ul>
+          <li>Rua Otto Pilger, 44</li>
+          <li>Novo Hamburgo, RS</li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="ano"></span> Projetec Montenegro Ltda. Todos os direitos reservados.</span>
-      <span class="placeholder-data">CNPJ: [a definir]</span>
+      <span>CNPJ: 02.359.001/0001-52</span>
     </div>`;
 
   const header = document.getElementById("site-header");
