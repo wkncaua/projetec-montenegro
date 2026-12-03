@@ -1,0 +1,133 @@
+/* ==========================================================
+   main.js — cabeçalho, rodapé, menu mobile e utilidades globais.
+   Cabeçalho e rodapé são montados aqui para existirem em um único
+   lugar (funciona em file://, sem servidor).
+   ========================================================== */
+
+window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>';
+
+(function () {
+  const NAV = [
+    ["empresa", "empresa.html", "Empresa"],
+    ["produtos", "produtos.html", "Produtos"],
+    ["garras", "garras.html", "Garras"]
+  ];
+  const page = document.body.dataset.page || "";
+  // O detalhe de produto pertence à seção Produtos
+  const section = page === "produto" ? "produtos" : page;
+
+  const headerHTML = `
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Projetec Montenegro — Home">
+        <img src="assets/logo.png" alt="Projetec Montenegro Ltda.">
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" id="nav-list">
+        ${NAV.map(([id, href, label]) =>
+          `<li><a class="nav-link" href="${href}"${id === section ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}
+        <li class="nav-cta"><a class="btn btn--accent" href="contato.html"${section === "contato" ? ' aria-current="page"' : ""}>Fazer orçamento <span class="arrow">↗</span></a></li>
+      </ul>
+    </div>`;
+
+  const footerHTML = `
+    <div class="stripes"></div>
+    <div class="container footer-grid">
+      <div>
+        <a class="footer-logo" href="index.html"><img src="assets/logo.png" alt="Projetec Montenegro Ltda."></a>
+        <p><strong>Projetec Montenegro Ltda.</strong></p>
+        <p>Fabricação de máquinas e equipamentos para uso industrial. <span class="placeholder-data">[Descrição institucional a definir]</span></p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="empresa.html">Empresa</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="garras.html">Garras</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contatos</h4>
+        <ul class="placeholder-data">
+          <li>Telefone: [a definir]</li>
+          <li>WhatsApp: [a definir]</li>
+          <li>E-mail: [a definir]</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Localização</h4>
+        <ul class="placeholder-data">
+          <li>Endereço: [a definir]</li>
+          <li>Cidade / Estado: [a definir]</li>
+          <li>CEP: [a definir]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="ano"></span> Projetec Montenegro Ltda. Todos os direitos reservados.</span>
+      <span class="placeholder-data">CNPJ: [a definir]</span>
+    </div>`;
+
+  const header = document.getElementById("site-header");
+  const footer = document.getElementById("site-footer");
+  if (header) { header.className = "site-header"; header.innerHTML = headerHTML; }
+  if (footer) { footer.className = "site-footer"; footer.innerHTML = footerHTML; }
+  const ano = document.getElementById("ano");
+  if (ano) ano.textContent = new Date().getFullYear();
+
+  // Menu mobile
+  const toggle = document.querySelector(".menu-toggle");
+  const list = document.getElementById("nav-list");
+  if (toggle && list) {
+    const setOpen = (open) => {
+      list.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    };
+    toggle.addEventListener("click", () => setOpen(!list.classList.contains("open")));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+    document.addEventListener("click", (e) => {
+      if (!header.contains(e.target)) setOpen(false);
+    });
+    window.matchMedia("(min-width: 900px)").addEventListener("change", () => setOpen(false));
+  }
+
+  // Sombra do cabeçalho ao rolar
+  const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 4);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Animação leve de entrada
+  const items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add("in"));
+  }
+
+  // Botões demonstrativos (sem ação comercial)
+  document.querySelectorAll("[data-demo]").forEach((el) => {
+    el.addEventListener("click", (e) => e.preventDefault());
+  });
+
+  // Formulário de contato (apenas visual — não envia nada)
+  const form = document.getElementById("form-contato");
+  if (form) {
+    const file = document.getElementById("arquivo");
+    const fileName = document.getElementById("arquivo-nome");
+    file.addEventListener("change", () => {
+      fileName.textContent = file.files.length ? file.files[0].name : "Nenhum arquivo selecionado";
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      form.reportValidity();
+    });
+  }
+})();
