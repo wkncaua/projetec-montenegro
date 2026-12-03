@@ -9,7 +9,8 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
 (function () {
   const NAV = [
     ["empresa", "empresa.html", "Empresa"],
-    ["produtos", "produtos.html", "Produtos"]
+    ["produtos", "produtos.html", "Produtos"],
+    ["faq", "faq.html", "FAQ"]
   ];
   const page = document.body.dataset.page || "";
   // O detalhe de produto pertence à seção Produtos
@@ -37,7 +38,8 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
       <div>
         <a class="footer-logo" href="index.html"><img src="assets/logo.png" alt="Projetec Montenegro Ltda."></a>
         <p><strong>Projetec Montenegro Ltda.</strong></p>
-        <p>Fabricação de máquinas e equipamentos para uso industrial.</p>
+        <p>Fabricação de máquinas, equipamentos e peças sob projeto para uso industrial.</p>
+        <p>Atendemos todo o Brasil.</p>
       </div>
       <div>
         <h4>Navegação</h4>
@@ -45,6 +47,7 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
           <li><a href="index.html">Home</a></li>
           <li><a href="empresa.html">Empresa</a></li>
           <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="faq.html">Perguntas frequentes</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </div>
@@ -112,9 +115,35 @@ window.PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke
     el.addEventListener("click", (e) => e.preventDefault());
   });
 
+  // FAQ: dados estruturados (schema.org FAQPage) gerados a partir da página.
+  // Perguntas marcadas com data-provisorio ficam de fora até serem confirmadas.
+  const faqs = document.querySelectorAll(".faq details:not([data-provisorio])");
+  if (faqs.length) {
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [...faqs].map((d) => ({
+        "@type": "Question",
+        name: d.querySelector("summary").textContent.trim(),
+        acceptedAnswer: { "@type": "Answer", text: d.querySelector(".faq-a").textContent.replace(/\s+/g, " ").trim() }
+      }))
+    });
+    document.head.appendChild(ld);
+  }
+
   // Formulário de contato (apenas visual — não envia nada)
   const form = document.getElementById("form-contato");
   if (form) {
+    // Vindo de "Solicitar consulta": preenche assunto e mensagem com o produto
+    const pedido = (window.PRODUTOS || []).find((p) => p.id === new URLSearchParams(location.search).get("produto"));
+    if (pedido) {
+      const assunto = document.getElementById("assunto");
+      const msg = document.getElementById("mensagem");
+      if (pedido.uso === "Garras pneumáticas") assunto.value = "Garras industriais";
+      if (!msg.value) msg.value = `Gostaria de uma consulta sobre: ${pedido.nome}.\n\n`;
+    }
     const file = document.getElementById("arquivo");
     const fileName = document.getElementById("arquivo-nome");
     file.addEventListener("change", () => {

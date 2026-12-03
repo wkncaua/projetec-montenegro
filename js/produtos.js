@@ -53,7 +53,7 @@
         ["Peso", "800 kg"],
         ["Altura", "1400 mm"],
         ["Largura", "1410 mm"],
-        ["Comprimento", "1840 cm"], // CONFIRMAR: provável 1840 mm
+        ["Comprimento", "1840 mm"],
         ["Pressão de trabalho", "150 bar"],
         ["Diâmetro de roda", "14\" a 46\""],
         ["Peso máximo da roda", "1500 kg"],

@@ -97,7 +97,7 @@
             ${p.aplicacoes ? `<div class="info-box">
               <h3>Aplicações e usos</h3>
               ${lista(p.aplicacoes)}
-              <a class="btn btn--outline" href="#" data-demo>Usos <span class="arrow">↗</span></a>
+              <a class="btn btn--outline" href="produtos.html?uso=${encodeURIComponent(p.uso)}">Ver mais em ${esc(p.uso)} <span class="arrow">↗</span></a>
             </div>` : ""}
           </div>
           <div>
@@ -108,7 +108,7 @@
               <ul class="check-list">${p.tecnicas.map(([k, v]) => `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join("")}</ul>` : ""}
             ${p.vantagens ? `<h3>Vantagens</h3>${lista(p.vantagens)}` : ""}
             <div class="detail-actions">
-              <a class="btn btn--accent" href="#" data-demo>Solicitar consulta <span class="arrow">↗</span></a>
+              <a class="btn btn--accent" href="contato.html?produto=${encodeURIComponent(p.id)}">Solicitar consulta <span class="arrow">↗</span></a>
               <a class="btn btn--outline" href="${esc(catalogoHref)}">← Voltar ao catálogo</a>
             </div>
           </div>
@@ -123,7 +123,6 @@
         principal.src = btn.dataset.src;
         thumbs.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       }));
-      detalhe.querySelectorAll("[data-demo]").forEach((el) => el.addEventListener("click", (e) => e.preventDefault()));
     }
   }
 })();

@@ -292,3 +292,31 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- FAQ ---------- */
+.faq-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; }
+.faq-index a { background: var(--cinza-claro); border: 1px solid var(--borda); padding: 6px 14px; border-radius: 20px; font-size: .9rem; font-weight: 600; }
+.faq-index a:hover { border-color: var(--azul); }
+.faq-group { margin-top: 48px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.faq-group h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+.faq { border-top: 1px solid var(--borda); max-width: 900px; }
+.faq details { border-bottom: 1px solid var(--borda); }
+.faq summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 18px 48px 18px 0; font-weight: 700; font-size: 1.05rem; color: var(--grafite);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  background: var(--amarelo); border: 2px solid var(--azul); color: var(--azul); font-weight: 800; border-radius: var(--raio);
+}
+.faq details[open] summary { color: var(--azul); }
+.faq details[open] summary::after { content: "−"; }
+.faq summary:hover { color: var(--azul); }
+.faq-a { padding: 0 0 20px; color: var(--cinza-texto); }
+.faq-a p:last-child, .faq-a .check-list:last-child { margin-bottom: 0; }
+.faq-a a { text-decoration: underline; }
+
+/* ---------- Vídeo institucional ---------- */
+.video-inst { width: 100%; aspect-ratio: 16 / 9; background: var(--azul); border: 1px solid var(--borda); border-radius: var(--raio); display: block; }
